@@ -1,0 +1,44 @@
+CARD_ORDER = {
+    "A": 14, "K": 13, "Q": 12, "J": 11,
+    "10": 10, "9": 9, "8": 8, "7": 7,
+    "6": 6, "5": 5, "4": 4, "3": 3, "2": 2
+}
+
+def get_card_value(card):
+    return CARD_ORDER.get(card.upper(), -1)
+
+def predict_winner(cards):
+    if len(cards) != 4:
+        print("❌ You must enter exactly 4 cards.")
+        return
+
+    t_cards = sorted([get_card_value(c) for c in cards[:2]], reverse=True)
+    d_cards = sorted([get_card_value(c) for c in cards[2:]], reverse=True)
+
+    print(f"\n🧑‍💼 Player T: {cards[0]} {cards[1]}")
+    print(f"🧑‍💼 Player D: {cards[2]} {cards[3]}")
+
+    if t_cards > d_cards:
+        print("🤔 Prediction: Player T is likely to win ✅")
+    elif d_cards > t_cards:
+        print("🤔 Prediction: Player D is likely to win ✅")
+    else:
+        print("🤝 It's likely a draw.")
+
+def start_prediction_tool():
+    print("🔮 Teen Patti Predictor")
+    while True:
+        raw_input_cards = input("\n🔢 ENTER 4 CARD NUMBERS (e.g. A K Q J): ")
+        cards = raw_input_cards.replace(",", " ").replace("-", " ").upper().split()
+        cards = ["A" if c == "1" else c for c in cards]  # 👈 Auto convert '1' to 'A'
+        
+        if all(c in CARD_ORDER for c in cards):
+            predict_winner(cards)
+        else:
+            print("❌ Invalid card(s). Use A, K, Q, J, 10–2 only.")
+
+        again = input("🔁 Try again? (y/n): ").strip().lower()
+        if again != 'y':
+            break
+
+start_prediction_tool()
